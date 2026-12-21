@@ -6,37 +6,27 @@ The project implements an incremental ETL pipeline using the Medallion Architect
 
 ## Architecture
 
-```text
-Source Data
-    |
-    v
-Azure Data Factory
-    |
-    v
-ADLS Gen2 (Bronze)
-    |
-    v
-Azure Databricks
-    |
-    +--> Silver Layer
-    |       - Data cleansing
-    |       - Deduplication
-    |       - Data quality checks
-    |       - Delta MERGE
-    |
-    +--> Gold Layer
-            - Customer sales aggregation
-            - City sales aggregation
-            - Product sales aggregation
-            - Reconciliation checks
-    |
-    v
-Delta Lake Tables
-    |
-    v
-Data Quality Audit & Monitoring
-```
+flowchart TD
+    A["Source Data"] --> B["Azure Data Factory"]
+    B --> C["ADLS Gen2 - Bronze"]
+    C --> D["Azure Databricks Job"]
 
+    D --> E["Silver Layer"]
+    E --> F["Data Quality Validation"]
+    F --> G["Gold Layer"]
+
+    G --> H["Gold Aggregations"]
+    H --> I["ADLS Gen2 Export"]
+
+    E --> J["Delta Lake Tables"]
+    G --> J
+
+    E --> K["SCD Type 2"]
+    F --> L["Data Quality Audit"]
+    G --> L
+
+    L --> M["Notebook Monitoring"]
+    B --> N["Azure Monitor Alert"]
 ## Technology Stack
 
 - **Azure Data Factory** — pipeline orchestration and ingestion.
