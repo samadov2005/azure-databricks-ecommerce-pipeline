@@ -119,3 +119,13 @@ Core ETL pipeline, Silver and Gold transformations, data quality validation, aud
 ## Security
 
 Credentials, access tokens, connection strings, and other secrets must not be committed to this repository.
+## Project Screenshots
+
+### Gold Data Quality Validation
+![Gold Data Quality](screenshots/gold-data-quality-results.png)
+
+### Azure Data Factory Pipeline
+![ADF Pipeline Success](screenshots/adf-pipeline-success.png)
+
+### Databricks Job Execution
+![Databricks Job Success](screenshots/databricks-job-success.png)
