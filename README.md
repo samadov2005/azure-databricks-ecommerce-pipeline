@@ -11,11 +11,23 @@ flowchart TD
     A["Source Data"] --> B["Azure Data Factory"]
     B --> C["ADLS Gen2 - Bronze"]
     C --> D["Azure Databricks Job"]
+
     D --> E["Silver Layer"]
     E --> F["Data Quality Validation"]
     F --> G["Gold Layer"]
+
     G --> H["Gold Aggregations"]
     H --> I["ADLS Gen2 Export"]
+
+    E --> J["Delta Lake Tables"]
+    G --> J
+
+    E --> K["SCD Type 2"]
+    F --> L["Data Quality Audit"]
+    G --> L
+
+    L --> M["Notebook Monitoring"]
+    B --> N["Azure Monitor Alert"]
 ```
 ## Technology Stack
 
